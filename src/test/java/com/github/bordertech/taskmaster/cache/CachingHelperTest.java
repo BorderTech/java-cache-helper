@@ -1,11 +1,9 @@
 package com.github.bordertech.taskmaster.cache;
 
-import com.caffinc.statiflex.Statiflex;
 import java.util.concurrent.TimeUnit;
 import javax.cache.configuration.Configuration;
 import javax.cache.expiry.Duration;
 import org.junit.After;
-import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mockito;
@@ -15,31 +13,19 @@ import org.mockito.Mockito;
  */
 public class CachingHelperTest {
 
-	private static final String PROVIDER_FIELD_NAME = "PROVIDER";
-
-	private CachingHelperProvider defaultProvider;
 	private CachingHelperProvider mockProvider;
 
 	@Before
 	public void setup() {
-		// Save original provider implementation from static final field before overriden with Mock in tests
-		defaultProvider = CachingHelper.getProvider();
-		// Override default provider with Mock
-		mockProvider = setupMockProvider();
+		MockCachingProvider provider = (MockCachingProvider) CachingHelper.getProvider();
+		mockProvider = Mockito.mock(CachingHelperProvider.class);
+		provider.setBacking(mockProvider);
 	}
 
 	@After
 	public void teardown() throws NoSuchFieldException {
-		// Reset provider
-		Statiflex.flex(CachingHelper.class, PROVIDER_FIELD_NAME, defaultProvider);
-		mockProvider = null;
-	}
-
-	@Test
-	public void checkGetProvider() {
-		Assert.assertSame("Mock provider should have been returned", mockProvider, CachingHelper.getProvider());
-		// Check no methods called on provider
-		Mockito.verifyNoInteractions(mockProvider);
+		MockCachingProvider provider = (MockCachingProvider) CachingHelper.getProvider();
+		provider.setBacking(null);
 	}
 
 	@Test
@@ -70,17 +56,6 @@ public class CachingHelperTest {
 		CachingHelper.getOrCreateCache("mycache", String.class, Integer.class, config);
 		// Check provider called correctly
 		Mockito.verify(mockProvider).getOrCreateCache("mycache", String.class, Integer.class, config);
-	}
-
-	private CachingHelperProvider setupMockProvider() {
-		try {
-			// Override default provider
-			CachingHelperProvider provider = Mockito.mock(CachingHelperProvider.class);
-			Statiflex.flex(CachingHelper.class, PROVIDER_FIELD_NAME, provider);
-			return provider;
-		} catch (NoSuchFieldException ex) {
-			throw new IllegalStateException("Could not setup mock provider", ex);
-		}
 	}
 
 }

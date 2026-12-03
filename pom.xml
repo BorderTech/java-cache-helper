@@ -73,24 +73,25 @@
 			<artifactId>junit-vintage-engine</artifactId>
 		</dependency>
 
-		<!-- Use ehcache for cache provider in testing -->
+		<!-- Use ehcache for cache provider in testing (above version 3.11.1 requires JDK17) -->
 		<dependency>
 			<groupId>org.ehcache</groupId>
 			<artifactId>ehcache</artifactId>
-			<version>3.9.9</version>
+			<version>3.11.1</version>
 			<scope>test</scope>
 			<exclusions>
+				<!-- Fix convergence -->
 				<exclusion>
 					<groupId>javax.cache</groupId>
 					<artifactId>cache-api</artifactId>
 				</exclusion>
+				<!-- Exclude jaxb runtime as ehcache has a wildcard dependency that breaks the build -->
 				<exclusion>
 					<groupId>org.glassfish.jaxb</groupId>
 					<artifactId>jaxb-runtime</artifactId>
 				</exclusion>
 			</exclusions>
 		</dependency>
-
 		<!-- XML config test -->
 		<dependency>
 			<groupId>org.glassfish.jaxb</groupId>
@@ -99,26 +100,12 @@
 			<scope>test</scope>
 		</dependency>
 
-		<!-- Mockito -->
+		<!-- Mockito (5.x.x requires JDK17)-->
 		<dependency>
 			<groupId>org.mockito</groupId>
 			<artifactId>mockito-core</artifactId>
-			<version>4.3.1</version>
+			<version>4.11.0</version>
 			<scope>test</scope>
-		</dependency>
-
-		<!-- Static updater -->
-		<dependency>
-			<groupId>com.caffinc</groupId>
-			<artifactId>statiflex</artifactId>
-			<version>1.0.3</version>
-			<scope>test</scope>
-			<exclusions>
-				<exclusion>
-					<groupId>org.slf4j</groupId>
-					<artifactId>slf4j-api</artifactId>
-				</exclusion>
-			</exclusions>
 		</dependency>
 
 	</dependencies>
