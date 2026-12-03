@@ -70,7 +70,7 @@ jobs:
         else
           echo "Sonar secure variables ARE available"
           mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
-            -Dsonar.projectKey="bordertech-java-config" \
+            -Dsonar.projectKey="bordertech-java-cache-helper" \
             -Dsonar.organization="bordertech-github" \
             -Dsonar.host.url="https://sonarcloud.io" \
             -Dsonar.qualitygate.wait=true \
