@@ -3,9 +3,9 @@
 ## Status
 
 [![Build Status](https://github.com/BorderTech/java-cache-helper/actions/workflows/github-actions-build.yml/badge.svg)](https://github.com/BorderTech/java-cache-helper/actions/workflows/github-actions-build.yml)
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=BorderTech_java-cache-helper&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=BorderTech_java-cache-helper)
-[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=BorderTech_java-cache-helper&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=BorderTech_java-cache-helper)
-[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=BorderTech_java-cache-helper&metric=coverage)](https://sonarcloud.io/summary/new_code?id=BorderTech_java-cache-helper)
+[![Quality gate status](https://sonarcloud.io/api/project_badges/measure?project=bordertech-java-cache-helper&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=bordertech-java-cache-helper)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=bordertech-java-cache-helper&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=bordertech-java-cache-helper)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=bordertech-java-cache-helper&metric=coverage)](https://sonarcloud.io/summary/new_code?id=bordertech-java-cache-helper)
 [![Javadocs](https://www.javadoc.io/badge/com.github.bordertech.taskmaster/cache-helper.svg)](https://www.javadoc.io/doc/com.github.bordertech.taskmaster/cache-helper)
 [![Maven Central](https://img.shields.io/maven-central/v/com.github.bordertech.taskmaster/cache-helper.svg?label=Maven%20Central)](https://search.maven.org/search?q=g:%22com.github.bordertech.taskmaster%22%20AND%20a:%22cache-helper%22)
 
@@ -37,7 +37,7 @@ Add Cache Helper dependency:
   <dependency>
     <groupId>com.github.bordertech.taskmaster</groupId>
     <artifactId>cache-helper</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
   </dependency>
   ....
 </project>
@@ -51,7 +51,7 @@ Add a [JSR107 cache implementation](https://jcp.org/aboutJava/communityprocess/i
   <dependency>
      <groupId>org.ehcache</groupId>
      <artifactId>ehcache</artifactId>
-     <version>LATEST</version>
+     <version>3.11.1</version>
   </dependency>
   ....
 </project>
