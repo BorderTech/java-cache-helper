@@ -10,7 +10,8 @@
 	<parent>
 		<groupId>com.github.bordertech.common</groupId>
 		<artifactId>qa-parent</artifactId>
-		<version>1.0.19</version>
+		<version>1.0.26</version>
+		<relativePath />
 	</parent>
 
 	<packaging>jar</packaging>
@@ -55,14 +56,14 @@
 		<dependency>
 			<groupId>com.github.bordertech.didums</groupId>
 			<artifactId>didums-core</artifactId>
-			<version>1.0.5</version>
+			<version>1.0.6</version>
 		</dependency>
 
-		<!-- Servlet Interface -->
+		<!-- Servlet Interface (v4.X.X last version with javax namespace)-->
 		<dependency>
 			<groupId>javax.servlet</groupId>
 			<artifactId>javax.servlet-api</artifactId>
-			<version>3.1.0</version>
+			<version>4.0.1</version>
 			<scope>provided</scope>
 		</dependency>
 
@@ -72,52 +73,39 @@
 			<artifactId>junit-vintage-engine</artifactId>
 		</dependency>
 
-		<!-- Use ehcache for cache provider in testing -->
+		<!-- Use ehcache for cache provider in testing (v3.12.0 and above requires JDK17) -->
 		<dependency>
 			<groupId>org.ehcache</groupId>
 			<artifactId>ehcache</artifactId>
-			<version>3.9.9</version>
+			<version>3.11.1</version>
 			<scope>test</scope>
 			<exclusions>
+				<!-- Fix convergence -->
 				<exclusion>
 					<groupId>javax.cache</groupId>
 					<artifactId>cache-api</artifactId>
 				</exclusion>
+				<!-- Exclude jaxb runtime as ehcache has a wildcard dependency that breaks the build -->
 				<exclusion>
 					<groupId>org.glassfish.jaxb</groupId>
 					<artifactId>jaxb-runtime</artifactId>
 				</exclusion>
 			</exclusions>
 		</dependency>
-
-		<!-- XML config test -->
+		<!-- XML config test (v3.X.X switched to jakarta namespace and v4.X.X requires JDK11+ -->
 		<dependency>
 			<groupId>org.glassfish.jaxb</groupId>
 			<artifactId>jaxb-runtime</artifactId>
-			<version>2.3.1</version>
+			<version>2.3.9</version>
 			<scope>test</scope>
 		</dependency>
 
-		<!-- Mockito -->
+		<!-- Mockito (5.x.x requires JDK11+)-->
 		<dependency>
 			<groupId>org.mockito</groupId>
 			<artifactId>mockito-core</artifactId>
-			<version>4.3.1</version>
+			<version>4.11.0</version>
 			<scope>test</scope>
-		</dependency>
-
-		<!-- Static updater -->
-		<dependency>
-			<groupId>com.caffinc</groupId>
-			<artifactId>statiflex</artifactId>
-			<version>1.0.3</version>
-			<scope>test</scope>
-			<exclusions>
-				<exclusion>
-					<groupId>org.slf4j</groupId>
-					<artifactId>slf4j-api</artifactId>
-				</exclusion>
-			</exclusions>
 		</dependency>
 
 	</dependencies>
