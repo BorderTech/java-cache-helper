@@ -5,7 +5,7 @@
 	<groupId>com.github.bordertech.taskmaster</groupId>
 	<name>cache-helper</name>
 	<artifactId>cache-helper</artifactId>
-	<version>1.0.1</version>
+	<version>1.0.2-SNAPSHOT</version>
 
 	<parent>
 		<groupId>com.github.bordertech.common</groupId>
@@ -30,7 +30,7 @@
 		<url>https://github.com/bordertech/java-cache-helper</url>
 		<connection>scm:git:https://github.com/bordertech/java-cache-helper.git</connection>
 		<developerConnection>scm:git:https://github.com/bordertech/java-cache-helper.git</developerConnection>
-		<tag>v1.0.1</tag>
+		<tag>cache-helper-1.0.0</tag>
 	</scm>
 
 	<issueManagement>
